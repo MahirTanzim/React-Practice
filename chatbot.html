@@ -22,12 +22,21 @@
                 </>
             );
         }
+        function ChatMessage (){
+            return (
+                <div>
+                Hello Chatbot
+                <img src="user.png" width="50" />
+                </div>
+            );
+        }
         const button = <button>hello</button>;
         const paragraph = <p>Paaragraph of text</p>;
         const app = (
 
             <>
                 <ChatInput/>
+                <ChatMessage />
             </>
         );
         const container = document.querySelector(".js-container");
