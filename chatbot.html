@@ -24,7 +24,16 @@
         }
         function ChatMessage (props){
             const message = props.message;
+            const sender = props.sender;
 
+            if(sender === "robot"){
+                return (
+                    <div>
+                        <img src="robot.png" width="50" />
+                        {message}
+                    </div>
+                )
+            }
             return (
                 <div>
                 {message}
@@ -36,7 +45,11 @@
 
             <>
                 <ChatInput/>
-                <ChatMessage message="Hello Chatbot" />
+                <ChatMessage message="Hello Chatbot" sender= "user" />
+                <ChatMessage message= "Hello How Can I help You" sender="robot" />
+                <ChatMessage message= "Can you get me todays date" sender="user" />
+                <ChatMessage message= "Today is september 27" sender="robot" />
+
             </>
         );
         const container = document.querySelector(".js-container");
