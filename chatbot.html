@@ -26,18 +26,6 @@
             );
         }
         function ChatMessage({ message, sender }) {
-            // const message = props.message;
-            // const sender = props.sender;
-            // const { message, sender } = props;
-
-            // if (sender === "robot") {
-            //     return (
-            //         <div>
-            //             <img src="robot.png" width="50" />
-            //             {message}
-            //         </div>
-            //     )
-            // }
             return (
 
                 <div>
@@ -60,7 +48,7 @@
             }, {
                 message: "Hello How Can I help You",
                 sender: "robot"
-            },{
+            }, {
                 message: "Can you get me todays date",
                 sender: "user"
             }, {
@@ -68,19 +56,19 @@
                 sender: "robot"
             }]
 
-            const chatMessageComponents = chatMessages.map((chatMessage)=>{
-                return (
-                    <ChatMessage 
-                message = {chatMessage.message}
-                sender = {chatMessage.sender}
-                />
-            );
 
-            });
             return (
                 <>
                     <ChatInput />
-                    {chatMessageComponents}
+                    {chatMessages.map((chatMessage) => {
+                        return (
+                            <ChatMessage
+                                message={chatMessage.message}
+                                sender={chatMessage.sender}
+                            />
+                        );
+
+                    })}
 
                 </>
             );
