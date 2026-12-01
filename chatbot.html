@@ -54,26 +54,33 @@
         }
 
         function App() {
+            const chatMessages = [{
+                message: "Hello Chatbot",
+                sender: "user"
+            }, {
+                message: "Hello How Can I help You",
+                sender: "robot"
+            },{
+                message: "Can you get me todays date",
+                sender: "user"
+            }, {
+                message: "Today is september 27",
+                sender: "robot"
+            }]
 
+            const chatMessageComponents = chatMessages.map((chatMessage)=>{
+                return (
+                    <ChatMessage 
+                message = {chatMessage.message}
+                sender = {chatMessage.sender}
+                />
+            );
+
+            });
             return (
                 <>
                     <ChatInput />
-                    <ChatMessage
-                        message="Hello Chatbot"
-                        sender="user"
-                    />
-                    <ChatMessage
-                        message="Hello How Can I help You"
-                        sender="robot"
-                    />
-                    <ChatMessage
-                        message="Can you get me todays date"
-                        sender="user"
-                    />
-                    <ChatMessage
-                        message="Today is september 27"
-                        sender="robot"
-                    />
+                    {chatMessageComponents}
 
                 </>
             );
