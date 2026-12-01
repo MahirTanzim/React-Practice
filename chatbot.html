@@ -37,39 +37,53 @@
                         <img src="user.png" width="50" />
 
                     )}
+                    
                 </div>
             )
         }
 
-        function App() {
-            const chatMessages = [{
+        function ChatMessages(){
+const chatMessages = [{
                 message: "Hello Chatbot",
-                sender: "user"
+                sender: "user",
+                id: "id1"
             }, {
                 message: "Hello How Can I help You",
-                sender: "robot"
+                sender: "robot",
+                id: "id2"
             }, {
                 message: "Can you get me todays date",
-                sender: "user"
+                sender: "user",
+                id: "id3"
             }, {
                 message: "Today is september 27",
-                sender: "robot"
+                sender: "robot",
+                id: "id4"
             }]
+
+
+            return (
+                chatMessages.map((chatMessage) => {
+                        return (
+                            <ChatMessage
+                                message={chatMessage.message}
+                                sender={chatMessage.sender}
+                                key = {chatMessage.id}
+                            />
+                        );
+                    })
+            )
+
+        }
+
+        function App() {
+            
 
 
             return (
                 <>
                     <ChatInput />
-                    {chatMessages.map((chatMessage) => {
-                        return (
-                            <ChatMessage
-                                message={chatMessage.message}
-                                sender={chatMessage.sender}
-                            />
-                        );
-
-                    })}
-
+                    <ChatMessages />
                 </>
             );
         }
