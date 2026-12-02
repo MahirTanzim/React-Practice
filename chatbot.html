@@ -37,13 +37,13 @@
                         <img src="user.png" width="50" />
 
                     )}
-                    
+
                 </div>
             )
         }
 
-        function ChatMessages(){
-const chatMessages = [{
+        function ChatMessages() {
+            const chatMessages = [{
                 message: "Hello Chatbot",
                 sender: "user",
                 id: "id1"
@@ -61,25 +61,32 @@ const chatMessages = [{
                 id: "id4"
             }]
 
-
+            function SendMessage() {
+                chatMessages.push({
+                    message: "Test",
+                    sender: "User",
+                    id: crypto.randomUUID()
+                });
+                console.log(chatMessages)
+            }
             return (
-                chatMessages.map((chatMessage) => {
+                <>
+                    <button onClick={SendMessage}>Send Message</button>
+                    {chatMessages.map((chatMessage) => {
                         return (
                             <ChatMessage
                                 message={chatMessage.message}
                                 sender={chatMessage.sender}
-                                key = {chatMessage.id}
+                                key={chatMessage.id}
                             />
                         );
-                    })
+                    })}
+                </>
             )
 
         }
 
         function App() {
-            
-
-
             return (
                 <>
                     <ChatInput />
