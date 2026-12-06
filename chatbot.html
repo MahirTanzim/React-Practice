@@ -14,22 +14,21 @@
 
     <script src="https://unpkg.com/supersimpledev/babel.js"></script>
     <script type="text/babel">
-        function ChatInput() {
+        function ChatInput( {chatMessages, setChatMessages}) {
 
             const [inputText, setInputText] = React.useState('')
-            function saveInputText(event){
+            function saveInputText(event) {
                 setInputText(event.target.value);
             }
-            function sendMessage(){
+            function sendMessage() {
                 setChatMessages([
                     ...chatMessages, {
-                        message: "test",
+                        message: inputText,
                         sender: "user",
                         id: crypto.randomUUID()
                     }
                 ])
                 console.log(inputText);
-
             }
             return (
                 <>
@@ -38,7 +37,7 @@
                         size="30"
                         onChange={saveInputText}
                     />
-                    <button onClick= {sendMessage}>Send</button>
+                    <button onClick={sendMessage}>Send</button>
                 </>
             );
         }
@@ -52,15 +51,32 @@
                     {message}
                     {sender === "user" && (
                         <img src="user.png" width="50" />
-
                     )}
-
                 </div>
             )
         }
 
-        function ChatMessages() {
+        function ChatMessages( {chatMessages}) {
 
+
+            return (
+                <>
+                    
+                    {chatMessages.map((chatMessage) => {
+                        return (
+                            <ChatMessage
+                                message={chatMessage.message}
+                                sender={chatMessage.sender}
+                                key={chatMessage.id}
+                            />
+                        );
+                    })}
+                </>
+            )
+
+        }
+
+        function App() {
             const [chatMessages, setChatMessages] = React.useState(
                 [{
                     message: "Hello Chatbot",
@@ -85,26 +101,14 @@
             // const setChatMessages = array[1];
             return (
                 <>
-                    <button onClick={SendMessage}>Send Message</button>
-                    {chatMessages.map((chatMessage) => {
-                        return (
-                            <ChatMessage
-                                message={chatMessage.message}
-                                sender={chatMessage.sender}
-                                key={chatMessage.id}
-                            />
-                        );
-                    })}
-                </>
-            )
+                    <ChatInput
+                     chatMessages = {chatMessages}
+                     setChatMessages = {setChatMessages}
 
-        }
-
-        function App() {
-            return (
-                <>
-                    <ChatInput />
-                    <ChatMessages />
+                    />
+                    <ChatMessages
+                    chatMessages = {chatMessages}
+                    />
                 </>
             );
         }
